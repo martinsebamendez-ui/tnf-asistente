@@ -70,7 +70,11 @@ function search(){
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name)).slice(0,30);
  if(!found.length){box.innerHTML='<div class="empty">No encontré ese producto. Probá con otra palabra.</div>';return}
  box.innerHTML=found.map(({p})=>`<article class="card"><div class="name">${escapeHtml(p.name)}</div><div class="code">Código: ${escapeHtml(p.code)}</div><div class="price">${money(p.price)}</div></article>`).join('');
- if(found.length===1)speak(`${found[0].p.name}. Precio: ${money(found[0].p.price)}`);
+ if(found.length===1){
+   speak(`${found[0].p.name}. El precio de venta al público es ${money(found[0].p.price)}.`);
+ } else {
+   speak(`Encontré ${found.length} opciones. La primera es ${found[0].p.name}. El precio de venta al público es ${money(found[0].p.price)}. En la pantalla podés ver las demás opciones.`);
+ }
  $('status').textContent=`${found.length} resultado(s) · ${CATALOG.length.toLocaleString('es-AR')} productos en el catálogo`;
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
