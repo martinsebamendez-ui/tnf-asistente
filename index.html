@@ -50,7 +50,8 @@ function speak(t){
   }
   const synth=window.speechSynthesis;
   synth.cancel();
-  const u=new SpeechSynthesisUtterance(t);u.lang='es-AR';u.rate=.92;u.pitch=1;
+  const textoVoz=t.replace(/\$\s*([\d.,]+)/g,'$1 pesos');
+const u=new SpeechSynthesisUtterance(textoVoz);u.lang='es-AR';u.rate=.92;u.pitch=1;;
   const voices=synth.getVoices();
   const spanish=voices.find(v=>/^es(-|_)/i.test(v.lang) && /Argentina|Spanish|Español/i.test(v.name)) || voices.find(v=>/^es(-|_)/i.test(v.lang));
   if(spanish)u.voice=spanish;
